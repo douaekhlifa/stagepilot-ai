@@ -1,5 +1,7 @@
 # StagePilot AI
 
+**Application en ligne** : https://douaekhlifa-stagepilot-ai-appmain-e7gm20.streamlit.app
+
 Plateforme de recherche de stage qui explique ses recommandations. Projet du module Intelligence Artificielle Avancée (IDD S3).
 
 L'étudiant décrit son profil ou importe son CV. StagePilot le compare à 1 470 annonces de stage réelles, calcule une compatibilité expliquée, repère les compétences manquantes et propose un parcours. Un chatbot en français répond à partir des données de l'application.

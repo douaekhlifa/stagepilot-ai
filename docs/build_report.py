@@ -21,7 +21,7 @@ from reportlab.lib.styles import ParagraphStyle  # noqa: E402
 from reportlab.lib.units import cm  # noqa: E402
 from reportlab.pdfbase import pdfmetrics  # noqa: E402
 from reportlab.pdfbase.ttfonts import TTFont  # noqa: E402
-from reportlab.platypus import (CondPageBreak, BaseDocTemplate, CondPageBreak, Frame, Image, KeepTogether, ListFlowable, ListItem,  # noqa: E402
+from reportlab.platypus import (BaseDocTemplate, CondPageBreak, Frame, Image, KeepTogether, ListFlowable, ListItem,  # noqa: E402
                                 NextPageTemplate, PageBreak, PageTemplate, Paragraph, Spacer, Table, TableStyle)
 from reportlab.platypus.tableofcontents import TableOfContents  # noqa: E402
 
@@ -293,7 +293,7 @@ def story():
 
     s += [Paragraph("9. Présentation de l'interface", H1),
           P("L'interface est développée avec Streamlit et comprend douze pages : tableau de bord, recherche, analyse d'une offre, assistant, compatibilité, écarts, parcours, simulateur d'entretien, candidatures, profil, "
-            "CV et modèles. Les données de chaque compte sont conservées dans SQLite.")]
+            "CV et modèles. Les données de chaque compte sont conservées dans SQLite. L'application est publiée sur Streamlit Community Cloud, où cette base est effacée à chaque redémarrage du serveur.")]
     for file, caption in (("analyse.png", "Figure 4. Page Compatibilité. La largeur d'un segment est le poids du critère, la partie remplie est le résultat."),
                           ("assistant.png", "Figure 5. Assistant. L'intention détectée et sa confiance sont affichées sous chaque réponse."),
                           ("ecarts.png", "Figure 6. Écarts de compétences entre le profil et l'annonce.")):
@@ -319,8 +319,9 @@ def story():
                    "Modèle <i>intfloat/multilingual-e5-small</i>, licence MIT. huggingface.co/intfloat/multilingual-e5-small",
                    "Conversion ONNX du modèle. huggingface.co/Xenova/multilingual-e5-small",
                    "Documentation de PyTorch, scikit-learn, ONNX Runtime et Streamlit."]),
-          Paragraph("Code source", H1),
-          P("Le code, les modèles entraînés et le notebook sont publics : github.com/douaekhlifa/stagepilot-ai. Les textes complets des annonces n'y figurent pas, car le dataset ne déclare "
+          Paragraph("Liens du projet", H1),
+          P("<b>Application en ligne.</b> douaekhlifa-stagepilot-ai-appmain-e7gm20.streamlit.app, déployée sur Streamlit Community Cloud."),
+          P("<b>Code source.</b> Le code, les modèles entraînés et le notebook sont publics : github.com/douaekhlifa/stagepilot-ai. Les textes complets des annonces n'y figurent pas, car le dataset ne déclare "
             "aucune licence ; <b>data/build_dataset.py</b> les télécharge et recrée le corpus.")]
     return s
 

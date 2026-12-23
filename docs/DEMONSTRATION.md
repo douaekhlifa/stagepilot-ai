@@ -47,3 +47,15 @@ Ouvrez « Modèles et données » : comparaison, courbes, matrices de confusion 
 **Le score est-il du Deep Learning ?** Non. C'est une formule explicable, qui utilise les domaines prédits par le modèle.
 
 **Est-ce un ChatGPT ?** Non. Le modèle classe l'intention, puis la réponse est composée avec les données de l'application.
+
+**Est-ce un chatbot if/else ?** Non. Un réseau de neurones entraîné prédit l'intention, y compris pour des phrases absentes du corpus. Le programme assemble ensuite la réponse avec les offres, le profil et les scores calculés.
+
+**Qu'est-ce qu'un LSTM bidirectionnel ?** Un réseau récurrent dont les portes décident quoi retenir et quoi oublier. Bidirectionnel : un LSTM lit de gauche à droite, un autre de droite à gauche.
+
+**Quelle différence avec un Transformer ?** Le LSTM lit les mots l'un après l'autre. Le Transformer compare tous les mots entre eux grâce à l'attention.
+
+**Pourquoi le F1 macro ?** Il donne le même poids à chaque domaine, même rare. L'accuracy seule favorise les domaines fréquents.
+
+**À quoi sert la validation ?** À choisir l'époque et le modèle. Le test ne sert qu'à mesurer le résultat final.
+
+**Quel modèle pré-entraîné utilisez-vous ?** intfloat/multilingual-e5-small, sous licence MIT, avec la conversion ONNX de Xenova. Nous n'avons entraîné que les têtes de classification.

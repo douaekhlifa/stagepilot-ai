@@ -6,7 +6,7 @@ L'étudiant décrit son profil ou importe son CV. StagePilot le compare à 1 470
 
 ## Lancer l'application
 
-**Windows** : double-cliquez sur `Lancer_StagePilot.bat`. La première fois, il installe tout automatiquement. Il faut Python 3.11 ou plus récent.
+**Windows** : double-cliquez sur `Lancer_StagePilot.bat`. La première fois, il installe tout automatiquement. Il faut Python 3.12 ou plus récent.
 
 **Toutes plateformes** :
 

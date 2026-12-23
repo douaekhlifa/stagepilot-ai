@@ -6,7 +6,7 @@ from torch import nn
 
 
 class BiLSTMClassifier(nn.Module):
-    """Embedding -> BiLSTM -> attention additive -> classification."""
+    """Embedding -> BiLSTM -> attention à score linéaire -> classification."""
 
     def __init__(self, vocab_size: int, n_classes: int, emb: int = 128, hidden: int = 128, dropout: float = 0.35):
         super().__init__()

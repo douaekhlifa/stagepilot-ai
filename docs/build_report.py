@@ -381,7 +381,7 @@ def story():
     s += [S("4. Architecture des modèles"), H("4.1 Modèles comparés")]
     s += table([["Modèle", "Architecture", "Paramètres"],
                 ["TF-IDF", "Régression logistique sur 20 000 termes. Référence sans Deep Learning.", "–"],
-                ["BiLSTM", "Embedding 128, LSTM bidirectionnel 2 × 128, attention additive, couche linéaire.", n(rep["bilstm"]["parameters"])],
+                ["BiLSTM", "Embedding 128, LSTM bidirectionnel 2 × 128, attention à score linéaire, couche linéaire.", n(rep["bilstm"]["parameters"])],
                 ["Transformer", "Embedding 128 et positions apprises, 2 couches, 4 têtes, moyenne masquée.", n(rep["transformer"]["parameters"])],
                 ["E5 + tête", "Transformer multilingue pré-entraîné et gelé, suivi d'une tête neuronale entraînée ici.", n(rep["e5_head"]["parameters"]) + " entraînés"]], [2.8, 9.9, 3.3], True)
     s += [P("La référence TF-IDF est indispensable : sans elle, on ne peut pas savoir si un réseau de neurones apporte quelque chose."),

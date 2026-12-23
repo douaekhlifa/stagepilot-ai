@@ -94,3 +94,4 @@ Les annonces sont américaines et datent de 2024 : elles servent à démontrer l
 - Dataset : [datastax/linkedin_job_listings](https://huggingface.co/datasets/datastax/linkedin_job_listings), sans licence déclarée sur sa page.
 - Modèle : [intfloat/multilingual-e5-small](https://huggingface.co/intfloat/multilingual-e5-small) (MIT), conversion ONNX par [Xenova](https://huggingface.co/Xenova/multilingual-e5-small).
 - Polices : Bricolage Grotesque et Instrument Sans, licence OFL.
+- Icônes de la présentation : [Lucide](https://lucide.dev), licence ISC.

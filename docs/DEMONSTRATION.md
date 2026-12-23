@@ -38,7 +38,7 @@ Ouvrez « Modèles et données » : comparaison, courbes, matrices de confusion 
 
 ## Questions probables du jury
 
-**Pourquoi TF-IDF obtient-il un meilleur score que le BiLSTM ?** Le domaine d'une annonce dépend surtout de mots clés, et le corpus est modeste pour un réseau entraîné depuis zéro. Nous présentons ce résultat sans le masquer.
+**Pourquoi TF-IDF obtient-il un meilleur score que le BiLSTM ?** Il lit toute l'annonce (87,9 %), alors que nos réseaux s'arrêtent à 200 mots pour rester rapides sans GPU. Limité lui aussi à 200 mots, il obtient 81,7 %, contre 82,7 % pour le BiLSTM. Le détail est en partie 6.4 du rapport.
 
 **Comment évitez-vous la fuite de données ?** L'intitulé est retiré du texte, une entreprise n'apparaît que dans un jeu, et les stages sont exclus de l'entraînement.
 

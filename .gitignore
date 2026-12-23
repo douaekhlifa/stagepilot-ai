@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+data/raw/
+data/*.db
+data/processed/corpus_embeddings.npz
+models/artifacts/e5/
+# Textes d'annonces sans licence déclarée : recréés par data/build_dataset.py, inutiles à l'application
+data/processed/domain_corpus.parquet
+data/processed/internships.parquet

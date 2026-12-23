@@ -1,0 +1,91 @@
+{
+  "source": "datastax/linkedin_job_listings",
+  "raw_rows": 123849,
+  "after_length_filter": 123184,
+  "after_deduplication": 106889,
+  "internships": 1470,
+  "internships_with_duration": 242,
+  "weakly_labeled": 53997,
+  "corpus": 24796,
+  "splits": {
+    "train": 18506,
+    "val": 3212,
+    "test": 3078
+  },
+  "classes": {
+    "Commerce & vente": {
+      "train": 1906,
+      "test": 307,
+      "val": 287
+    },
+    "Data & IA": {
+      "train": 1190,
+      "test": 233,
+      "val": 232
+    },
+    "Design & création": {
+      "train": 434,
+      "val": 102,
+      "test": 69
+    },
+    "Développement logiciel": {
+      "train": 1856,
+      "val": 338,
+      "test": 306
+    },
+    "Finance & comptabilité": {
+      "train": 1840,
+      "val": 355,
+      "test": 305
+    },
+    "Ingénierie & industrie": {
+      "train": 1826,
+      "val": 346,
+      "test": 328
+    },
+    "Juridique": {
+      "train": 1293,
+      "test": 184,
+      "val": 180
+    },
+    "Logistique & opérations": {
+      "train": 1871,
+      "test": 342,
+      "val": 287
+    },
+    "Marketing & communication": {
+      "train": 1336,
+      "val": 278,
+      "test": 259
+    },
+    "Ressources humaines": {
+      "train": 1272,
+      "test": 261,
+      "val": 223
+    },
+    "Réseaux, systèmes & sécurité": {
+      "train": 1720,
+      "val": 311,
+      "test": 219
+    },
+    "Santé & sciences": {
+      "train": 1962,
+      "val": 273,
+      "test": 265
+    }
+  },
+  "internship_rule_labels": {
+    "Marketing & communication": 190,
+    "Ingénierie & industrie": 154,
+    "Finance & comptabilité": 90,
+    "Santé & sciences": 71,
+    "Développement logiciel": 67,
+    "Data & IA": 62,
+    "Commerce & vente": 60,
+    "Logistique & opérations": 47,
+    "Design & création": 39,
+    "Ressources humaines": 36,
+    "Réseaux, systèmes & sécurité": 22,
+    "Juridique": 16
+  }
+}

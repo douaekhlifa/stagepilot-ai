@@ -1,0 +1,8 @@
+-r requirements.txt
+pytest
+matplotlib
+reportlab
+nbformat
+nbclient
+ipykernel
+fonttools

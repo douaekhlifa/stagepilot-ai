@@ -1,0 +1,41 @@
+[server]
+enableStaticServing = true
+maxUploadSize = 10
+
+[browser]
+gatherUsageStats = false
+
+[client]
+toolbarMode = "minimal"
+
+[theme]
+base = "light"
+primaryColor = "#7557F6"
+backgroundColor = "#F8F8FC"
+secondaryBackgroundColor = "#FFFFFF"
+textColor = "#101828"
+borderColor = "#E4E4EE"
+baseRadius = "6px"
+showWidgetBorder = true
+linkColor = "#5638D8"
+blueColor = "#7557F6"
+blueBackgroundColor = "#EEEAFE"
+blueTextColor = "#3F27AE"
+font = "Instrument Sans, system-ui, sans-serif"
+headingFont = "Bricolage Grotesque, Instrument Sans, sans-serif"
+
+[[theme.fontFaces]]
+family = "Instrument Sans"
+url = "app/static/instrument-sans-latin-wght-normal.woff2"
+weight = "400 700"
+
+[[theme.fontFaces]]
+family = "Bricolage Grotesque"
+url = "app/static/bricolage-grotesque-latin-wght-normal.woff2"
+weight = "200 800"
+
+[theme.sidebar]
+backgroundColor = "#101828"
+secondaryBackgroundColor = "#1D2739"
+textColor = "#E7E9F0"
+borderColor = "#1D2739"

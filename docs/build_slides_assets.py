@@ -1,4 +1,4 @@
-"""Produit les images de la présentation : fonds, carte sémantique de la couverture, icônes, captures recadrées, QR code.
+"""Produit les images de la présentation : fond et carte sémantique de la couverture, icônes, captures recadrées, QR code.
 
 Usage : python docs/build_slides_assets.py <dossier lucide-static/icons>
 Dépendances de fabrication seulement : playwright (Chrome) et qrcode.
@@ -19,14 +19,9 @@ QUERY = "stage en analyse de données"
 ICONS = ("database scan-text brain-circuit tags waypoints target message-square-text list-checks shield building-2 "
          "graduation-cap scale messages-square languages text-search eye-off split map-pin briefcase trending-up "
          "file-text sparkles clipboard-check triangle-alert heart sliders-horizontal book-open gauge layers "
-         "globe binary user-round-search search rocket circle-check arrow-right hash users").split()
-BASE = """radial-gradient(900px 620px at 92% -8%, rgba(96,72,255,.34), transparent 70%),
-radial-gradient(800px 560px at -6% 108%, rgba(46,96,255,.22), transparent 70%),
-linear-gradient(135deg,#070B26 0%,#0B1036 55%,#0C0F3A 100%)"""
-COVER = """radial-gradient(900px 760px at 74% 46%, rgba(112,70,255,.42), transparent 72%),
-radial-gradient(760px 520px at 100% 100%, rgba(40,110,255,.34), transparent 70%),
-radial-gradient(620px 460px at 0% 0%, rgba(60,70,220,.22), transparent 70%),
-linear-gradient(120deg,#060922 0%,#0A0F33 60%,#100F42 100%)"""
+         "globe binary user-round-search search rocket circle-check arrow-right hash users lightbulb").split()
+COVER = """radial-gradient(860px 720px at 74% 48%, rgba(139,92,246,.13), transparent 72%),
+radial-gradient(700px 480px at 100% 100%, rgba(79,123,255,.12), transparent 70%), #FFFFFF"""
 
 
 def semantic_map() -> dict:
@@ -45,15 +40,15 @@ def semantic_map() -> dict:
 
 PAGE = """<body style="margin:0;width:1920px;height:1080px;overflow:hidden;background:%s"><canvas id=c width=1920 height=1080></canvas><script>{
 const M=%s,g=document.getElementById('c').getContext('2d');
-if(M){const C=['#6D7DFF','#9B7BFF','#4F8BFF','#8468FF','#7A5CFF','#8FB0FF','#9A78FF','#5E6BFF','#A58BFF','#7F9BFF','#A06BFF','#6FA0FF'];
-const X=p=>1395+p[0]*-10.2,Y=p=>520+p[1]*8.9;g.globalCompositeOperation='lighter';
+if(M){const C=['#4F6BFF','#7C3AED','#2F6BFF','#A78BFA','#5B3FE0','#5C8DFF','#9333EA','#3B4FD8','#8B6CFF','#4A86FF','#6D28D9','#3F7BE8'];
+const X=p=>1395+p[0]*-10.2,Y=p=>520+p[1]*8.9;
 const P=M.p.map(p=>[X(p),Y(p)]),n=M.d.length;g.lineWidth=.8;
-for(let i=0;i<n;i++)for(let j=i+1;j<n;j++){const d=Math.hypot(P[i][0]-P[j][0],P[i][1]-P[j][1]);if(d<21){g.strokeStyle=`rgba(140,130,255,${.26*(1-d/21)+.03})`;g.beginPath();g.moveTo(...P[i]);g.lineTo(...P[j]);g.stroke()}}
+for(let i=0;i<n;i++)for(let j=i+1;j<n;j++){const d=Math.hypot(P[i][0]-P[j][0],P[i][1]-P[j][1]);if(d<21){g.strokeStyle=`rgba(100,90,220,${.22*(1-d/21)+.03})`;g.beginPath();g.moveTo(...P[i]);g.lineTo(...P[j]);g.stroke()}}
 for(let i=0;i<n;i++){const [x,y]=P[i],r=2+((i*7919)%%10)/6;g.fillStyle=C[M.d[i]]+'30';g.beginPath();g.arc(x,y,r*2.8,0,7);g.fill();g.fillStyle=C[M.d[i]]+'C8';g.beginPath();g.arc(x,y,r,0,7);g.fill()}
 const q=P[n];
-for(const i of M.top){const [x,y]=P[i];const l=g.createLinearGradient(q[0],q[1],x,y);l.addColorStop(0,'rgba(255,255,255,.95)');l.addColorStop(1,'rgba(170,140,255,.75)');g.strokeStyle=l;g.lineWidth=2;g.beginPath();g.moveTo(...q);g.quadraticCurveTo((q[0]+x)/2,(q[1]+y)/2-26,x,y);g.stroke();
-for(const [r,a] of [[20,'18'],[12,'40'],[5.5,'FF']]){g.fillStyle='#CFC2FF'+a;g.beginPath();g.arc(x,y,r,0,7);g.fill()}}
-for(const [r,a] of [[70,.06],[46,.10],[26,.22],[11,1]]){g.fillStyle=`rgba(255,255,255,${a})`;g.beginPath();g.arc(...q,r,0,7);g.fill()}
+for(const i of M.top){const [x,y]=P[i];const l=g.createLinearGradient(q[0],q[1],x,y);l.addColorStop(0,'rgba(11,16,54,.95)');l.addColorStop(1,'rgba(109,40,217,.8)');g.strokeStyle=l;g.lineWidth=2;g.beginPath();g.moveTo(...q);g.quadraticCurveTo((q[0]+x)/2,(q[1]+y)/2-26,x,y);g.stroke();
+for(const [r,a] of [[20,'18'],[12,'40'],[5.5,'FF']]){g.fillStyle='#6D28D9'+a;g.beginPath();g.arc(x,y,r,0,7);g.fill()}}
+for(const [r,a] of [[70,.06],[46,.10],[26,.22],[11,1]]){g.fillStyle=`rgba(11,16,54,${a})`;g.beginPath();g.arc(...q,r,0,7);g.fill()}
 document.title=JSON.stringify([q,...M.top.map(i=>[...P[i],M.t[i]])])}
 }</script></body>"""
 
@@ -63,7 +58,7 @@ def main() -> None:
     with sync_playwright() as p:
         browser = p.chromium.launch(executable_path="/usr/bin/google-chrome", args=["--no-sandbox"])
         page = browser.new_page(viewport={"width": 1920, "height": 1080})
-        for name, css, data in (("fond", BASE, None), ("couverture", COVER, semantic_map())):
+        for name, css, data in (("couverture", COVER, semantic_map()),):
             page.set_content(PAGE % (css.replace("\n", " "), json.dumps(data)))
             page.wait_for_timeout(500)
             page.screenshot(path="/tmp/fond.png")
@@ -74,7 +69,7 @@ def main() -> None:
         small = browser.new_page(viewport={"width": 192, "height": 192})
         for icon in ICONS:
             svg = (Path(sys.argv[1]) / f"{icon}.svg").read_text()
-            for suffix, color in (("", "#FFFFFF"), ("_v", "#A78BFA")):
+            for suffix, color in (("", "#FFFFFF"), ("_v", "#5B3FE0")):
                 small.set_content(f"<style>body{{margin:0;background:transparent;color:{color}}}svg{{width:192px;height:192px;"
                                   f"stroke-width:1.75}}</style>{svg}")
                 small.screenshot(path=OUT / f"i_{icon}{suffix}.png", omit_background=True)

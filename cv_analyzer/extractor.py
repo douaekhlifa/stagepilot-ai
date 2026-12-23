@@ -71,6 +71,9 @@ def read_pdf(data: bytes) -> str:
         if "password" in f"{type(e).__name__} {e!r}".lower():
             raise CVError("Ce PDF est protégé par un mot de passe. Importez une version sans protection.") from e
         raise CVError("Ce PDF est endommagé ou illisible. Réexportez votre CV puis réessayez.") from e
+    # pdfplumber écrit « (cid:127) » pour un caractère sans correspondance : une puce en début de ligne, illisible ailleurs
+    text = re.sub(r"(?m)^\s*\(cid:\d+\)", "•", text)
+    text = re.sub(r"\(cid:\d+\)", "", text)
     if len(re.sub(r"\s", "", text)) < 60:
         raise CVError("Aucun texte exploitable n'a été trouvé. Votre CV est probablement une image scannée : "
                       "exportez-le en PDF depuis Word, Canva ou Google Docs.")

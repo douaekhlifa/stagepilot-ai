@@ -103,6 +103,7 @@ def test_cv():
     assert cv["name"] == "Salma Idrissi" and cv["email"] == "salma.idrissi@example.com" and "212" in cv["phone"]
     assert cv["level"] == "Bac+2" and {"Python", "SQL", "Power BI"} <= set(cv["skills"])
     assert len(cv["projects"]) == 2 and len(cv["experiences"]) == 1 and len(cv["languages"]) == 3
+    assert "(cid:" not in str(cv) and "Automatisé un rapport" in cv["experiences"][0]
     assert review_cv(cv)["score"] >= 80
 
 

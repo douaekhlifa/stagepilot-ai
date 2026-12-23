@@ -13,6 +13,8 @@ md("""
 # StagePilot AI : recherche de stage par Deep Learning et NLP
 **Module Intelligence Artificielle Avancée · IDD S3 · EST Tétouan**
 
+Réalisé par Oumama Benkaddour et Douae Khlifa. Encadré par Dr Chaimae Ouazri.
+
 Ce notebook suit les étapes du projet : dataset, prétraitement NLP, modèles LSTM et Transformer, évaluation, chatbot et recommandation.
 
 Pour réentraîner les modèles, choisissez un GPU (*Exécution > Modifier le type d'exécution*) puis passez `ENTRAINER` à `True`.

@@ -75,3 +75,7 @@ Trois précautions limitent la fuite d'information :
 - Les étiquettes reproduisent les erreurs éventuelles des règles.
 - Les règles écartent les intitulés ambigus, donc le corpus est plus simple que la réalité.
 - Le Maroc et la France sont absents. La page « Analyser une offre » permet d'ajouter des annonces locales.
+
+## Recréer le corpus
+
+`python -m data.build_dataset` recrée les deux fichiers de textes, absents du dépôt public. Les annonces, les étiquettes et le découpage sont identiques à ceux de l'entraînement. Pour environ 630 textes sur 24 796, le retrait de l'intitulé diffère de quelques mots, car son ordre n'était pas fixé dans la première version du script. L'effet sur le BiLSTM est faible : 82,6 % de F1 macro sur le test recréé, contre 82,7 % sur l'original.

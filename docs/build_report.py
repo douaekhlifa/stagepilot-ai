@@ -248,6 +248,8 @@ def story():
         [names[k], *(p(v["results"]["test"][m]) for m in ("accuracy", "precision", "recall", "f1"))] for k, v in intent["models"].items()],
         [6, 2.5, 2.5, 2.5, 2.5], True)
     s += [P(f"Avec si peu de phrases, l'apprentissage par transfert est nettement supérieur. Le modèle « {names[intent['selected']]} » est intégré au chatbot."),
+          P("<b>Effet du processeur.</b> E5 est compressé en int8. Ses calculs varient légèrement selon la machine : l'exactitude de 77,2 % mesurée sur notre serveur devient 74,3 % sur un PC "
+            "équipé d'un Core i5-8350U. La documentation d'ONNX Runtime décrit une saturation possible sur les processeurs x64 sans instructions VNNI, ce qui est l'explication la plus probable."),
           Paragraph("De la question à la réponse", H2),
           bullets(["le modèle donne une intention et une confiance ; sous 42 %, l'assistant demande une précision ;",
                    "les compétences, le domaine, la ville et l'offre citée sont extraits du message ;",
@@ -286,7 +288,10 @@ def story():
                    "Hochreiter S. et Schmidhuber J., <i>Long Short-Term Memory</i>, Neural Computation, 1997.",
                    "Vaswani A. et al., <i>Attention Is All You Need</i>, NeurIPS, 2017.",
                    "Wang L. et al., <i>Multilingual E5 Text Embeddings: A Technical Report</i>, 2024.",
-                   "Documentation de PyTorch, scikit-learn et Streamlit."])]
+                   "Documentation de PyTorch, scikit-learn et Streamlit."]),
+          Paragraph("Code source", H1),
+          P("Le code, les modèles entraînés et le notebook sont publics : github.com/douaekhlifa/stagepilot-ai. Les textes complets des annonces n'y figurent pas, car le dataset ne déclare "
+            "aucune licence ; <b>data/build_dataset.py</b> les télécharge et recrée le corpus.")]
     return s
 
 

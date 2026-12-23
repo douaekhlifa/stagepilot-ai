@@ -39,8 +39,9 @@ def test_reports_match_saved_intent_model():
     data = held_out()
     p = intent_model().predict([prepare(t) for t, _ in data])
     acc = np.mean([intent_model().labels[i] == y for i, (_, y) in zip(p.argmax(1), data)])
-    # Tolérance d'une phrase : l'arrondi des calculs varie selon le processeur
-    assert abs(acc - report["models"][report["selected"]]["results"]["test"]["accuracy"]) <= 1.01 / len(data)
+    # Tolérance de quatre phrases : E5 est en int8, et ONNX Runtime peut saturer sur les processeurs x64 sans VNNI
+    # (77,2 % mesurés avec VNNI, 74,3 % sur un Core i5-8350U)
+    assert abs(acc - report["models"][report["selected"]]["results"]["test"]["accuracy"]) <= 4.01 / len(data)
     assert not {t for t, _ in data} & {t for t, _, _ in train_examples()}
 
 

@@ -77,7 +77,7 @@ def is_internship(title: str, work_type: str | None, description: str = "") -> b
 def mask_title(description: str, title: str) -> str:
     """Retire l'intitulé exact de la description pour limiter la fuite de l'étiquette."""
     base = re.split(r"[,(\-–|/:]", title)[0].strip()
-    for t in {title.strip(), base}:
+    for t in dict.fromkeys((title.strip(), base)):   # le plus long d'abord, ordre fixe
         if len(t) > 3:
             description = re.sub(re.escape(t), " ", description, flags=re.I)
     return description
